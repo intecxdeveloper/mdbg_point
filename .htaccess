@@ -1,0 +1,26 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Service-Worker-Allowed "/mdbg_point/"
+    Header set Cache-Control "no-cache"
+  </Files>
+  <Files "manifest.webmanifest">
+    Header set Cache-Control "no-cache"
+    Header set Content-Type "application/manifest+json"
+  </Files>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /mdbg_point/
+
+  # /mdbg_point/app.php → /mdbg_point/app
+  RewriteCond %{THE_REQUEST} \s/+mdbg_point/(index|app)\.php[\s?] [NC]
+  RewriteRule ^(index|app)\.php$ $1 [R=301,L,QSA]
+
+  # /mdbg_point/app → app.php (internal)
+  RewriteRule ^app/?$ app.php [L,QSA]
+  RewriteRule ^index/?$ index.php [L,QSA]
+</IfModule>
